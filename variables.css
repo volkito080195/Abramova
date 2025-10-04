@@ -1,0 +1,73 @@
+/* ===== CSS VARIABLES ===== */
+:root {
+    /* Platinum Color Palette */
+    --platinum-dark: #555453;
+    --platinum-darker: #454443;
+    --platinum-darkest: #353433;
+    --platinum-medium: #757473;
+    --platinum-light: #959493;
+    --platinum-lighter: #B5B4B3;
+    --platinum-lightest: #D5D4D3;
+    
+    /* New Gradient Colors */
+    --gradient-color-1: #a8a7ae;
+    --gradient-color-2: #cdd5e0;
+    --gradient-color-3: #e5e4e2;
+    --gradient-color-4: #c0c0c0;
+    --gradient-color-5: #e5e5e5;
+    --gradient-color-6: #797979;
+    --gradient-color-7: #c5c5c5;
+    
+    /* Neutral Colors */
+    --color-primary: #000000;
+    --color-secondary: #1A1A1A;
+    --color-accent: #2A2A2A;
+    
+    /* Text Colors */
+    --text-primary: #FFFFFF;
+    --text-secondary: #F0F0F0;
+    --text-muted: #C0C0C0;
+    
+    /* Typography */
+    --font-primary: 'Montserrat', sans-serif;
+    --font-secondary: 'Playfair Display', serif;
+    
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-xxl: 4rem;
+    
+    /* Border radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    
+    /* Gradients */
+    --gradient-platinum: linear-gradient(135deg, var(--platinum-light) 0%, var(--platinum) 50%, var(--platinum-dark) 100%);
+    --gradient-dark: linear-gradient(135deg, var(--platinum-darker) 0%, var(--platinum-darkest) 100%);
+    --gradient-text: linear-gradient(
+        90deg, 
+        var(--gradient-color-1),
+        var(--gradient-color-2),
+        var(--gradient-color-3),
+        var(--gradient-color-4),
+        var(--gradient-color-5),
+        var(--gradient-color-6),
+        var(--gradient-color-7)
+    );
+}

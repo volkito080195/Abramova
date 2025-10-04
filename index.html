@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экспертное сопровождение «Дальневосточного гектара»</title>
+    
+    <!-- Preload критичных ресурсов -->
+    <link rel="preload" href="css/variables.css" as="style">
+    <link rel="preload" href="css/components.css" as="style">
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" as="style">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/style.css" media="all">
+    
+    <!-- Отложенная загрузка не критичных стилей -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    
+    <!-- Inline критичные стили -->
+    <style>
+        /* Критичный CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            background: #000000;
+        }
+        
+        .navbar {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(213, 212, 211, 0.1);
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, rgba(26, 26, 26, 0.75) 50%, rgba(0, 0, 0, 0.65) 100%), url('images/hero.jpg');
+            background-size: cover;
+            background-position: center 23%;
+            background-attachment: fixed;
+        }
+        
+        .flowtext .tn-atom {
+            background: linear-gradient(90deg, #a8a7ae, #cdd5e0, #e5e4e2, #c0c0c0, #e5e5e5, #797979, #c5c5c5);
+            background-size: 300% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textflow 8s linear infinite;
+        }
+        
+        @keyframes textflow {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+        
+        /* Мобильное меню */
+        .mobile-menu-btn {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(0, 0, 0, 0.98);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                border-top: 1px solid rgba(222,226,230,0.1);
+                backdrop-filter: blur(20px);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-image {
+                order: -1;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-text flowtext"><span class="tn-atom">ДАЛЬНЕВОСТОЧНЫЙ ГЕКТАР</span></span>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Открыть меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="#accompaniment">Сопровождение</a></li>
+                    <li><a href="#strategy">Стратегия</a></li>
+                    <li><a href="#advantages">Преимущества</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#consultation">Консультация</a></li>
+                </ul>
+                <a href="#consultation" class="btn btn--primary nav-consult-btn">Консультация</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой секция -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-image">
+                    <div class="image-container">
+                        <img 
+                            src="images/herogirl.png" 
+                            alt="Экспертное сопровождение Дальневосточного гектара" 
+                            loading="eager"
+                            width="500"
+                            height="400"
+                        >
+                    </div>
+                </div>
+                <div class="hero-text">
+                    <h1 class="hero-title flowtext">
+                        <span class="tn-atom">Экспертное сопровождение</span><br>
+                        <span class="tn-atom">«Дальневосточного гектара»</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Полное юридическое и техническое сопровождение получения и освоения земельного участка на Дальнем Востоке
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#consultation" class="btn btn--primary btn--large">Получить консультацию</a>
+                        <a href="#advantages" class="btn btn--outline btn--large">Узнать о программе</a>
+                        <a href="#reviews" class="btn btn--outline btn--large">Смотреть отзывы</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок сопровождения -->
+    <section id="accompaniment" class="section section--light">
+        <div class="container">
+            <div class="section-header text-center fade-in">
+                <h2 class="section-title flowtext">
+                    <span class="tn-atom">Профессиональное сопровождение</span>
+                </h2>
+                <p class="section-subtitle">
+                    Более 5 лет опыта, 132+ успешно оформленных участка и индивидуальный подход к каждому клиенту
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                    </div>
+                    <h3 class="service-title flowtext">
+                        <span class="tn-atom">Юридическое оформление</span>
+                    </h3>
+                    <p class="service-text">
+                        Полный комплекс юридических услуг: от подачи заявки до получения правоустанавливающих документов.
+                    </p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                    </div>
+                    <h3 class="service-title flowtext">
+                        <span class="tn-atom">Инженерная экспертиза</span>
+                    </h3>
+                    <p class="service-text">
+                        Оценка участка с точки зрения перспектив застройки, доступности коммуникаций и инвестиционной привлекательности.
+                    </p>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                    </div>
+                    <h3 class="service-title flowtext">
+                        <span class="tn-atom">Выбор оптимального участка</span>
+                    </h3>
+                    <p class="service-text">
+                        Помощь в выборе земельного участка с учетом ваших целей: для строительства жилья, ведения сельского хозяйства или инвестиций.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок стратегии -->
+    <section id="strategy" class="section section--dark">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title flowtext">
+                    <span class="tn-atom">Стратегия освоения</span>
+                </h2>
+                <p class="section-subtitle">
+                    Разработаем индивидуальный план развития участка с учетом ваших целей и возможностей
+                </p>
+            </div>
+            
+            <div class="strategy-grid">
+                <div class="strategy-card fade-in">
+                    <div class="strategy-icon">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                    <h3 class="strategy-title flowtext">
+                        <span class="tn-atom">Анализ возможностей</span>
+                    </h3>
+                    <p class="strategy-text">
+                        Оценка потенциала участка, анализ рынка и определение наиболее выгодного направления использования земли.
+                    </p>
+                </div>
+                
+                <div class="strategy-card fade-in">
+                    <div class="strategy-icon">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                    </div>
+                    <h3 class="strategy-title flowtext">
+                        <span class="tn-atom">Разработка концепции</span>
+                    </h3>
+                    <p class="strategy-text">
+                        Создание детального плана освоения участка с поэтапной реализацией и расчетом необходимых инвестиций.
+                    </p>
+                </div>
+                
+                <div class="strategy-card fade-in">
+                    <div class="strategy-icon">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                    </div>
+                    <h3 class="strategy-title flowtext">
+                        <span class="tn-atom">Реализация проекта</span>
+                    </h3>
+                    <p class="strategy-text">
+                        Организация и контроль всех этапов работ: от получения разрешительной документации до ввода объекта в эксплуатацию.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок преимуществ -->
+    <section id="advantages" class="section section--light">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title flowtext">
+                    <span class="tn-atom">Наши преимущества</span>
+                </h2>
+            </div>
+            
+            <div class="advantages-grid">
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                    <h3 class="advantage-title flowtext">
+                        <span class="tn-atom">Гарантия результата</span>
+                    </h3>
+                    <p class="advantage-text">
+                        100% успешное оформление документов. Берем на себя все бюрократические процедуры и взаимодействие с государственными органами.
+                    </p>
+                </div>
+                
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <h3 class="advantage-title flowtext">
+                        <span class="tn-atom">Профессиональная команда</span>
+                    </h3>
+                    <p class="advantage-text">
+                        Юристы, инженеры, проектировщики и специалисты по недвижимости с многолетним опытом работы в сфере земельных отношений.
+                    </p>
+                </div>
+                
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                    </div>
+                    <h3 class="advantage-title flowtext">
+                        <span class="tn-atom">Индивидуальный подход</span>
+                    </h3>
+                    <p class="advantage-text">
+                        Разработка персонализированных решений с учетом ваших целей, бюджета и временных рамок.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок отзывов -->
+    <section id="reviews" class="section section--dark">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title flowtext">
+                    <span class="tn-atom">Отзывы клиентов</span>
+                </h2>
+                <p class="section-subtitle">
+                    Более 100 довольных клиентов по всей России
+                </p>
+            </div>
+            
+            <div class="modern-slider">
+                <div class="slider-container">
+                    <div class="slider-track">
+                        <!-- Слайд 1 -->
+                        <div class="slide active">
+                            <div class="slide-content">
+                                <div class="review-image-container">
+                                    <div class="image-wrapper">
+                                        <img 
+                                            src="images/1.jpg" 
+                                            alt="Отзыв клиента Анны" 
+                                            loading="lazy"
+                                            class="review-image"
+                                        >
+                                    </div>
+                                    <div class="review-text">
+                                        <h3 class="review-author">Анна, Москва</h3>
+                                        <p class="review-quote">"Огромное спасибо за помощь в оформлении участка! Всё прошло быстро и без проблем. Особенно хочу отметить профессионализм вашего юриста - всё объяснил доступным языком!"</p>
+                                        <span class="review-date">15 ноября 2024</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Слайд 2 -->
+                        <div class="slide">
+                            <div class="slide-content">
+                                <div class="review-image-container">
+                                    <div class="image-wrapper">
+                                        <img 
+                                            src="images/2.jpg" 
+                                            alt="Отзыв клиента Дмитрия" 
+                                            loading="lazy"
+                                            class="review-image"
+                                        >
+                                    </div>
+                                    <div class="review-text">
+                                        <h3 class="review-author">Дмитрий, Санкт-Петербург</h3>
+                                        <p class="review-quote">"Спасибо за консультацию! Теперь я понимаю, как правильно оформить документы на участок. Специалисты компании очень помогли разобраться во всех нюансах программы."</p>
+                                        <span class="review-date">14 ноября 2024</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Слайд 3 -->
+                        <div class="slide">
+                            <div class="slide-content">
+                                <div class="review-image-container">
+                                    <div class="image-wrapper">
+                                        <img 
+                                            src="images/1.jpg" 
+                                            alt="Отзыв клиента Марии" 
+                                            loading="lazy"
+                                            class="review-image"
+                                        >
+                                    </div>
+                                    <div class="review-text">
+                                        <h3 class="review-author">Мария, Новосибирск</h3>
+                                        <p class="review-quote">"Отличный сервис! Помогли выбрать идеальный участок для строительства дома. Все этапы от подачи заявки до получения документов заняли меньше месяца."</p>
+                                        <span class="review-date">12 ноября 2024</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Навигация -->
+                <div class="slider-navigation">
+                    <button class="nav-btn prev-btn" aria-label="Предыдущий отзыв">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="slider-pagination">
+                        <span class="pagination-dot active" data-index="0"></span>
+                        <span class="pagination-dot" data-index="1"></span>
+                        <span class="pagination-dot" data-index="2"></span>
+                    </div>
+                    
+                    <button class="nav-btn next-btn" aria-label="Следующий отзыв">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Миниатюры -->
+                <div class="thumbnails-wrapper">
+                    <div class="thumbnails-container">
+                        <div class="thumbnail active" data-index="0">
+                            <img src="images/1.jpg" alt="Отзыв Анны" loading="lazy">
+                            <div class="thumbnail-overlay">
+                                <span>Анна</span>
+                            </div>
+                        </div>
+                        <div class="thumbnail" data-index="1">
+                            <img src="images/2.jpg" alt="Отзыв Дмитрия" loading="lazy">
+                            <div class="thumbnail-overlay">
+                                <span>Дмитрий</span>
+                            </div>
+                        </div>
+                        <div class="thumbnail" data-index="2">
+                            <img src="images/1.jpg" alt="Отзыв Марии" loading="lazy">
+                            <div class="thumbnail-overlay">
+                                <span>Мария</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма консультации -->
+    <section id="consultation" class="section section--light">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title flowtext">
+                    <span class="tn-atom">Бесплатная консультация</span>
+                </h2>
+                <p class="section-subtitle">
+                    Оставьте заявку и получите профессиональную консультацию по программе "Дальневосточный гектар"
+                </p>
+            </div>
+            
+            <form class="consultation-form fade-in" id="consultation-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Ваше имя </label>
+                        <input type="text" id="name" class="form-input" required placeholder="Иван Иванов">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Телефон *</label>
+                        <input type="tel" id="phone" class="form-input" required placeholder="+7 (999) 123-45-67">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" class="form-input" placeholder="example@mail.ru">
+                </div>
+                
+                <div class="form-group">
+                    <label for="region" class="form-label">Интересующий регион</label>
+                    <select id="region" class="form-input">
+                        <option value="">Выберите регион</option>
+                        <option value="primorsky">Приморский край</option>
+                        <option value="khabarovsky">Хабаровский край</option>
+                        <option value="kamchatka">Камчатский край</option>
+                        <option value="sakhalin">Сахалинская область</option>
+                        <option value="amur">Амурская область</option>
+                        <option value="magadan">Магаданская область</option>
+                        <option value="sakha">Республика Саха (Якутия)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="purpose" class="form-label">Цель получения участка</label>
+                    <select id="purpose" class="form-input">
+                        <option value="">Выберите цель</option>
+                        <option value="living">Строительство жилья</option>
+                        <option value="farming">Ведение сельского хозяйства</option>
+                        <option value="business">Развитие бизнеса</option>
+                        <option value="investment">Инвестиции</option>
+                        <option value="tourism">Туризм</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" class="form-label">Дополнительная информация</label>
+                    <textarea id="message" class="form-input form-textarea" placeholder="Расскажите о ваших планах и пожеланиях"></textarea>
+                    <div class="form-note">Максимум 500 символов</div>
+                </div>
+                
+                <button type="submit" class="btn btn--primary btn--fullwidth">
+                    Получить бесплатную консультацию
+                </button>
+                
+                <div class="form-footer">
+                    <p class="form-note">
+                        Нажимая кнопку, вы соглашаетесь на обработку персональных данных
+                    </p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <span class="logo-text flowtext"><span class="tn-atom">ДАЛЬНЕВОСТОЧНЫЙ ГЕКТАР</span></span>
+                    </div>
+                    <p class="footer-text">
+                        Экспертное сопровождение получения и освоения земельных участков по программе "Дальневосточный гектар"
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="ВКонтакте">
+                            <i class="fab fa-vk"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Telegram">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Контакты</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+7 (999) 123-45-67</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@dalgektar.ru</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div class="work-schedule">
+                                <span>График работы:</span>
+                                <span class="schedule-detail">Пн-Сб: 9:00 - 21:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Навигация</h4>
+                    <nav class="footer-nav">
+                        <a href="#accompaniment">Сопровождение</a>
+                        <a href="#strategy">Стратегия освоения</a>
+                        <a href="#advantages">Наши преимущества</a>
+                        <a href="#reviews">Отзывы</a>
+                        <a href="#consultation">Консультация</a>
+                    </nav>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="footer-bottom-info">
+                        <p>&copy; 2024 Дальневосточный гектар. Все права защищены.</p>
+                        <div class="footer-bottom-links">
+                            <a href="#">Политика конфиденциальности</a>
+                            <a href="#">Пользовательское соглашение</a>
+                        </div>
+                    </div>
+                    <div class="footer-bottom-extra">
+                        <p>ИНН: 1234567890</p>
+                        <p>ОГРН: 1234567890123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
